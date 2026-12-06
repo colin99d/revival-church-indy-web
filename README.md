@@ -4,6 +4,8 @@ Static website for [Revival Church of Indy](https://www.facebook.com/revivalchur
 Plain HTML, CSS and JavaScript, no framework. Hosted on Amazon S3 behind CloudFront at
 **https://www.revivalchurchofindy.com**.
 
+Preview (GitHub Pages, deployed on every push to `main`): https://colin99d.github.io/revival-church-indy-web/
+
 ## Layout
 
 ```
