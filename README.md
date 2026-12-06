@@ -29,12 +29,13 @@ npm run serve     # preview dist/ locally
 
 ## Update service times
 
-Edit `SERVICE_TIMES` at the top of `src/main.js`:
+Edit `SERVICE_TIMES` at the top of `src/main.js` (shown in the hero and on the Plan a visit card):
 
 ```js
 const SERVICE_TIMES = [
-  { day: "Sunday", time: "10:30 AM", label: "Worship Service" },
-  { day: "Wednesday", time: "7:00 PM", label: "Bible Study" },
+  { day: "Sunday", time: "3:00 PM", label: "Church Service" },
+  { day: "Saturday", time: "5:00 PM", label: "Bible Study" },
+  { day: "Tuesday", time: "7:00 PM", label: "Prayer Night" },
 ];
 ```
 

@@ -1,9 +1,27 @@
-// Service times shown on the "Plan a visit" card.
-// Fill these in, e.g. { day: "Sunday", time: "10:30 AM", label: "Worship Service" }.
+// Service times shown in the hero and on the "Plan a visit" card.
 // While the list is empty the card asks visitors to call or message for times.
-const SERVICE_TIMES = [];
+const SERVICE_TIMES = [
+  { day: "Sunday", time: "3:00 PM", label: "Church Service" },
+  { day: "Saturday", time: "5:00 PM", label: "Bible Study" },
+  { day: "Tuesday", time: "7:00 PM", label: "Prayer Night" },
+];
 
 const CHURCH_EMAIL = "RevivalChurchofIndy@gmail.com";
+
+function renderHeroTimes() {
+  const list = document.getElementById("hero-times");
+  if (!list || SERVICE_TIMES.length === 0) return;
+  for (const s of SERVICE_TIMES) {
+    const li = document.createElement("li");
+    const label = document.createElement("strong");
+    label.textContent = s.label;
+    const when = document.createElement("span");
+    when.textContent = `${s.day}s · ${s.time}`;
+    li.append(label, when);
+    list.append(li);
+  }
+  list.hidden = false;
+}
 
 function renderServiceTimes() {
   const list = document.getElementById("service-times");
@@ -91,6 +109,7 @@ function setupReveal() {
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
+renderHeroTimes();
 renderServiceTimes();
 setupNav();
 setupPrayerForm();

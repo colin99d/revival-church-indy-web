@@ -125,6 +125,17 @@ p { margin: 0 0 1em; }
 .hero h1 span { color: #ffe2b0; }
 .hero .lead { color: rgba(255, 255, 255, 0.88); max-width: 560px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.hero-times { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.hero-times[hidden] { display: none; }
+.hero-times li {
+  padding: 0.9rem 1.3rem;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+}
+.hero-times strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); }
+.hero-times span { font-family: var(--font-serif); font-size: 1.15rem; }
 
 /* Sections */
 .section { padding: 96px 0; }
