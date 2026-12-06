@@ -63,8 +63,6 @@ p { margin: 0 0 1em; }
   transition: background 0.2s, transform 0.2s;
 }
 .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); }
-.btn-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.7); }
-.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: #fff; }
 .btn-small { padding: 0.5em 1.1em; font-size: 0.9rem; }
 
 /* Header */
@@ -124,8 +122,7 @@ p { margin: 0 0 1em; }
 .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
 .hero h1 span { color: #ffe2b0; }
 .hero .lead { color: rgba(255, 255, 255, 0.88); max-width: 560px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
-.hero-times { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem; }
+.hero-times { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem; }
 .hero-times[hidden] { display: none; }
 .hero-times li {
   padding: 0.9rem 1.3rem;
