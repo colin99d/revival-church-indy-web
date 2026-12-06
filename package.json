@@ -1,0 +1,16 @@
+{
+  "name": "revival-church-indy-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static website for Revival Church of Indy (Indianapolis, IN).",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "npx --yes serve dist",
+    "deploy": "npm run build && ./deploy.sh"
+  },
+  "devDependencies": {
+    "csso": "^5.0.5",
+    "html-minifier-terser": "^7.2.0",
+    "terser": "^5.36.0"
+  }
+}
