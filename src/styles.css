@@ -85,7 +85,7 @@ p { margin: 0 0 1em; }
   font-weight: 700;
 }
 .brand em { font-style: italic; font-weight: 400; }
-.brand-mark { color: var(--gold); font-size: 1.4rem; }
+.brand-mark { flex: none; width: 0.95rem; height: 1.3rem; color: var(--gold); }
 .scrolled .brand { color: var(--ink); }
 .nav-links { display: flex; align-items: center; gap: 1.6rem; }
 .nav-links a:not(.btn) { color: #fff; text-decoration: none; font-weight: 500; }
