@@ -1,10 +1,8 @@
 # Revival Church of Indy — website
 
 Static website for [Revival Church of Indy](https://www.facebook.com/revivalchurchofindy/), 1605 E 106th St, Indianapolis, IN.
-Plain HTML, CSS and JavaScript, no framework. Hosted on Amazon S3 behind CloudFront at
-**https://www.revivalchurchofindy.com**.
-
-Preview (GitHub Pages, deployed on every push to `main`): https://colin99d.github.io/revival-church-indy-web/
+Plain HTML, CSS and JavaScript, no framework. Hosted on Cloudflare Pages at
+**https://revivalchurchofindy.com**, deployed on every push to `main`.
 
 ## Layout
 
@@ -15,8 +13,6 @@ src/            source files (edit these)
   main.js       service times live at the top of this file (SERVICE_TIMES)
   favicon.svg
 build.mjs       minifies src/ into dist/ (csso, terser, html-minifier-terser)
-deploy.sh       uploads dist/ to S3 and invalidates CloudFront
-infra/setup.sh  one-time AWS setup: domain, certificate, CloudFront, DNS
 ```
 
 ## Develop
@@ -43,20 +39,15 @@ While the list is empty, the site asks visitors to call or message for times.
 
 ## Deploy
 
-Uses the `church` AWS CLI profile (account 373026578080). Sign in with `aws login --profile church`.
+Push to `main`. Cloudflare Pages (Git integration) runs `npm run build` and publishes `dist/`.
+Every other branch gets its own preview URL on `*.pages.dev`.
 
-```sh
-DISTRIBUTION_ID=<cloudfront id> npm run deploy
-```
+## Hosting
 
-## AWS resources
+Everything lives in one Cloudflare account:
 
-| Resource | Region | Name |
-|---|---|---|
-| S3 bucket (private, CloudFront-only access) | us-east-2 | `revivalchurchofindy-site` |
-| CloudFront distribution + Origin Access Control | global | `revivalchurchofindy-oac` |
-| ACM certificate (CloudFront requires us-east-1) | us-east-1 | `revivalchurchofindy.com`, `www.` |
-| Route 53 domain and hosted zone | global | `revivalchurchofindy.com` |
-
-`infra/setup.sh` creates whatever of the above is missing and is safe to re-run.
-It needs `infra/contact.json` (registrant contact, git-ignored; see `infra/contact.example.json`).
+| Piece | Setting |
+|---|---|
+| Domain registration and DNS | Cloudflare Registrar, zone `revivalchurchofindy.com` |
+| Pages project | build command `npm run build`, output directory `dist`, production branch `main` |
+| Custom domains | `revivalchurchofindy.com` and `www.revivalchurchofindy.com`, attached to the Pages project |

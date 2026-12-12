@@ -5,8 +5,7 @@
   "description": "Static website for Revival Church of Indy (Indianapolis, IN).",
   "scripts": {
     "build": "node build.mjs",
-    "serve": "npx --yes serve dist",
-    "deploy": "npm run build && ./deploy.sh"
+    "serve": "npx --yes serve dist"
   },
   "devDependencies": {
     "csso": "^5.0.5",
